@@ -7,7 +7,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    date: z.coerce.date(),
+    date: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     github: z.url().optional(),
@@ -20,8 +20,8 @@ const timeline = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/timeline' }),
   schema: z.object({
     title: z.string(),
-    organization: z.string(),
-    startDate: z.coerce.date(),
+    organization: z.string().optional(),
+    startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
     current: z.boolean().default(false),
     type: z.enum(['education', 'internship', 'role', 'other']).default('other'),
