@@ -32,7 +32,7 @@ const portrait = Object.values(portraits)[0]?.default;
       </h1>
     </div>
 
-    <div class="relative ml-auto aspect-4/5 w-4/5 overflow-hidden border border-line bg-surface sm:w-3/5 lg:col-span-4 lg:row-start-1 lg:mt-20 lg:w-full">
+    <div class="relative ml-auto aspect-4/5 w-3/5 overflow-hidden border border-line bg-surface sm:w-3/5 lg:col-span-4 lg:row-start-1 lg:mt-20 lg:w-full">
     {
       portrait ? (
         <Image
@@ -45,7 +45,7 @@ const portrait = Object.values(portraits)[0]?.default;
           class="size-full object-cover"
         />
       ) : (
-        <div aria-hidden="true" class="flex size-full items-end justify-end p-8 font-display text-[12rem] leading-none italic text-line">
+        <div aria-hidden="true" class="flex size-full items-end justify-end p-8 font-display text-[12rem] leading-none italic text-muted/35">
           {site.firstName[0]}
         </div>
       )
@@ -62,7 +62,7 @@ const portrait = Object.values(portraits)[0]?.default;
     <div class="sm:col-span-4 sm:col-start-9">
       <p class="leading-relaxed text-muted">{t.about}</p>
       <div class="mt-7 flex flex-wrap gap-x-7 gap-y-4 text-sm">
-        <a href={site.github} class="link py-1">{t.github}</a>
+        <a href={site.github} class="inline-flex items-center gap-2 bg-blush px-5 py-3 font-medium text-ink transition-colors hover:bg-cream">{t.github}</a>
         <a href="#projeler" class="link py-1">{t.exploreProjects}</a>
       </div>
     </div>
