@@ -17,6 +17,9 @@ const tr = {
   backToProjects: 'Projelerime dön',
   availableForWork: 'Yeni projeler ve iş birlikleri için açık',
   exploreProjects: 'Projeleri keşfet',
+  timeline: 'Deneyim ve yolculuk',
+  timelineIntro: 'Eğitim, staj ve topluluk çalışmalarımın kısa bir özeti.',
+  current: 'Devam ediyor',
 };
 
 const en: typeof tr = {
@@ -37,6 +40,9 @@ const en: typeof tr = {
   backToProjects: 'Back to projects',
   availableForWork: 'Open to new projects and collaborations',
   exploreProjects: 'Explore projects',
+  timeline: 'Experience and journey',
+  timelineIntro: 'A brief overview of my education, internship and community work.',
+  current: 'Current',
 };
 
 export const ui = { tr, en };

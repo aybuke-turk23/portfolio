@@ -18,6 +18,9 @@ const home = (l: Lang) => (l === 'tr' ? '/' : '/en/');
     <a href={`${home(lang)}#projeler`} class="transition-colors hover:text-blush">
       {ui[lang].projects}
     </a>
+    <a href={`${home(lang)}#deneyim`} class="transition-colors hover:text-blush">
+      {ui[lang].timeline}
+    </a>
   </nav>
   <a
     href={home(other)}
