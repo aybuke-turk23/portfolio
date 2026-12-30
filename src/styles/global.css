@@ -33,4 +33,7 @@
   .link {
     @apply underline decoration-blush decoration-1 underline-offset-8 transition-colors hover:text-blush;
   }
+  .prose-project p + p {
+    @apply mt-6;
+  }
 }

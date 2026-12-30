@@ -9,6 +9,12 @@ const tr = {
   lead: 'Web uygulamaları, yapay zekâ ve gömülü sistemler üzerine projeler geliştiriyorum.',
   about: 'Fırat Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim.',
   github: 'GitHub profilim',
+  projects: 'Projeler',
+  projectsIntro: 'Web uygulamaları, yapay zekâ ve gömülü sistemler üzerine çalışmalarım.',
+  projectDetails: 'Projeyi incele',
+  projectSource: 'Kaynak kodu',
+  projectLive: 'Canlı demo',
+  backToProjects: 'Projelerime dön',
 };
 
 const en: typeof tr = {
@@ -21,6 +27,12 @@ const en: typeof tr = {
   lead: 'I build projects in web applications, artificial intelligence and embedded systems.',
   about: 'I am a third-year Software Engineering student at Fırat University.',
   github: 'My GitHub profile',
+  projects: 'Projects',
+  projectsIntro: 'Selected work in web applications, artificial intelligence and embedded systems.',
+  projectDetails: 'View project',
+  projectSource: 'Source code',
+  projectLive: 'Live demo',
+  backToProjects: 'Back to projects',
 };
 
 export const ui = { tr, en };
