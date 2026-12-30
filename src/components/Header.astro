@@ -10,7 +10,21 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
 const home = (l: Lang) => (l === 'tr' ? '/' : '/en/');
 ---
 
-<header class="page flex items-center justify-between py-6">
-  <a href={home(lang)} class="font-display text-xl">{site.firstName} {site.lastName}</a>
-  <a href={home(other)} lang={other} hreflang={other} class="link py-2 text-sm">{ui[lang].switchTo}</a>
+<header class="page grid items-center gap-5 border-b border-line py-5 sm:grid-cols-12">
+  <a href={home(lang)} class="font-display text-xl sm:col-span-4">
+    {site.firstName} <span class="italic">{site.lastName}</span>
+  </a>
+  <nav aria-label={lang === 'tr' ? 'Ana navigasyon' : 'Main navigation'} class="flex gap-5 text-xs uppercase tracking-[0.16em] sm:col-span-5">
+    <a href={`${home(lang)}#projeler`} class="transition-colors hover:text-blush">
+      {ui[lang].projects}
+    </a>
+  </nav>
+  <a
+    href={home(other)}
+    lang={other}
+    hreflang={other}
+    class="link justify-self-start py-1 text-sm sm:col-span-3 sm:justify-self-end"
+  >
+    {ui[lang].switchTo}
+  </a>
 </header>

@@ -15,6 +15,8 @@ const tr = {
   projectSource: 'Kaynak kodu',
   projectLive: 'Canlı demo',
   backToProjects: 'Projelerime dön',
+  availableForWork: 'Yeni projeler ve iş birlikleri için açık',
+  exploreProjects: 'Projeleri keşfet',
 };
 
 const en: typeof tr = {
@@ -33,6 +35,8 @@ const en: typeof tr = {
   projectSource: 'Source code',
   projectLive: 'Live demo',
   backToProjects: 'Back to projects',
+  availableForWork: 'Open to new projects and collaborations',
+  exploreProjects: 'Explore projects',
 };
 
 export const ui = { tr, en };

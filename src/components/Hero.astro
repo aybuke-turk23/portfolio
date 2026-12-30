@@ -19,15 +19,20 @@ const portraits = import.meta.glob<{ default: ImageMetadata }>(
 const portrait = Object.values(portraits)[0]?.default;
 ---
 
-<section class="page grid gap-y-10 pb-20 pt-6 lg:grid-cols-12 lg:pt-10">
-  <h1
-    class="relative z-1 font-display text-[clamp(4.5rem,19vw,15.5rem)] leading-[0.88] tracking-[-0.035em] lg:col-span-9 lg:col-start-1 lg:row-start-1 lg:pt-16"
-  >
-    <span class="block">{site.firstName}</span>
-    <span class="block pl-[0.98em] tracking-[0.03em] italic text-blush">{site.lastName}</span>
-  </h1>
+<section class="page pb-24 pt-10 sm:pt-16 lg:pb-32">
+  <div class="grid gap-8 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <p class="mb-7 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted">
+        <span class="size-1.5 rounded-full bg-blush"></span>
+        {t.availableForWork}
+      </p>
+      <h1 class="font-display text-[clamp(5.5rem,18vw,16rem)] leading-[0.78] tracking-[-0.055em]">
+        <span class="block">{site.firstName}</span>
+        <span class="block -mt-[0.03em] pl-[0.62em] italic text-blush">{site.lastName}</span>
+      </h1>
+    </div>
 
-  <div class="ml-auto aspect-4/5 w-3/4 overflow-hidden bg-surface sm:w-1/2 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:w-full">
+    <div class="relative ml-auto aspect-4/5 w-4/5 overflow-hidden border border-line bg-surface sm:w-3/5 lg:col-span-4 lg:row-start-1 lg:mt-20 lg:w-full">
     {
       portrait ? (
         <Image
@@ -40,16 +45,26 @@ const portrait = Object.values(portraits)[0]?.default;
           class="size-full object-cover"
         />
       ) : (
-        <div aria-hidden="true" class="flex size-full items-end justify-end border border-line p-8 font-display text-9xl italic text-line">
+        <div aria-hidden="true" class="flex size-full items-end justify-end p-8 font-display text-[12rem] leading-none italic text-line">
           {site.firstName[0]}
         </div>
       )
     }
+      <div class="absolute bottom-0 left-0 flex items-center gap-3 bg-ink px-4 py-3 text-[10px] uppercase tracking-[0.18em]">
+        <span class="size-1.5 rounded-full bg-blush"></span>
+        {site.firstName} {site.lastName}
+      </div>
+    </div>
   </div>
 
-  <div class="max-w-xl lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-end">
-    <p class="font-display text-2xl leading-snug text-balance sm:text-3xl">{t.lead}</p>
-    <p class="mt-5 leading-relaxed text-muted">{t.about}</p>
-    <a href={site.github} class="link mt-8 inline-block py-1">{t.github}</a>
+  <div class="mt-14 grid gap-10 border-t border-line pt-8 sm:grid-cols-12">
+    <p class="font-display text-2xl leading-snug text-balance sm:col-span-7 sm:text-4xl">{t.lead}</p>
+    <div class="sm:col-span-4 sm:col-start-9">
+      <p class="leading-relaxed text-muted">{t.about}</p>
+      <div class="mt-7 flex flex-wrap gap-x-7 gap-y-4 text-sm">
+        <a href={site.github} class="link py-1">{t.github}</a>
+        <a href="#projeler" class="link py-1">{t.exploreProjects}</a>
+      </div>
+    </div>
   </div>
 </section>
