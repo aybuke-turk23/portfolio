@@ -1,0 +1,16 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const home = (l: Lang) => (l === 'tr' ? '/' : '/en/');
+---
+
+<header class="page flex items-center justify-between py-6">
+  <a href={home(lang)} class="font-display text-xl">{site.firstName} {site.lastName}</a>
+  <a href={home(other)} lang={other} hreflang={other} class="link py-2 text-sm">{ui[lang].switchTo}</a>
+</header>

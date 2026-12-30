@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+/* Tasarım sistemi. Buradaki her renk bir sınıf olur: bg-ink, text-cream, text-blush... */
+@theme {
+  --color-*: initial;
+  --color-ink: #141315;     /* arka plan */
+  --color-surface: #1e1c1f; /* kart yüzeyi */
+  --color-line: #38343a;    /* ince çizgiler */
+  --color-cream: #f3ebdf;   /* ana metin */
+  --color-muted: #b5aba3;   /* ikincil metin */
+  --color-blush: #e8b7bf;   /* vurgu: link, aktif durum, küçük detay */
+
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-blush;
+  }
+  ::selection {
+    @apply bg-blush text-ink;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-10;
+  }
+  .link {
+    @apply underline decoration-blush decoration-1 underline-offset-8 transition-colors hover:text-blush;
+  }
+}

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ui, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// src/assets/portre.jpg (veya png/webp) eklenince otomatik görünür.
+// Dosya yoksa yerinde baş harfli bir çerçeve durur.
+const portraits = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/portre.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const portrait = Object.values(portraits)[0]?.default;
+---
+
+<section class="page grid gap-y-10 pb-20 pt-6 lg:grid-cols-12 lg:pt-10">
+  <h1
+    class="relative z-1 font-display text-[clamp(4.5rem,19vw,15.5rem)] leading-[0.88] tracking-[-0.035em] lg:col-span-9 lg:col-start-1 lg:row-start-1 lg:pt-16"
+  >
+    <span class="block">{site.firstName}</span>
+    <span class="block pl-[0.98em] tracking-[0.03em] italic text-blush">{site.lastName}</span>
+  </h1>
+
+  <div class="ml-auto aspect-4/5 w-3/4 overflow-hidden bg-surface sm:w-1/2 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:w-full">
+    {
+      portrait ? (
+        <Image
+          src={portrait}
+          alt={t.portraitAlt}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 1024px) 40vw, 75vw"
+          loading="eager"
+          fetchpriority="high"
+          class="size-full object-cover"
+        />
+      ) : (
+        <div aria-hidden="true" class="flex size-full items-end justify-end border border-line p-8 font-display text-9xl italic text-line">
+          {site.firstName[0]}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="max-w-xl lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-end">
+    <p class="font-display text-2xl leading-snug text-balance sm:text-3xl">{t.lead}</p>
+    <p class="mt-5 leading-relaxed text-muted">{t.about}</p>
+    <a href={site.github} class="link mt-8 inline-block py-1">{t.github}</a>
+  </div>
+</section>

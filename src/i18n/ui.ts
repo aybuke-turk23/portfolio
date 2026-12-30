@@ -1,0 +1,27 @@
+// Arayüz metinleri. Bir dile eklenen anahtar diğerinde yoksa `npm run check` hata verir.
+const tr = {
+  title: 'Yazılım Mühendisliği Öğrencisi',
+  description:
+    'Fırat Üniversitesi Yazılım Mühendisliği öğrencisinin projeleri ve gelişim yolculuğu.',
+  skip: 'İçeriğe geç',
+  switchTo: 'English',
+  portraitAlt: 'Portre fotoğrafı',
+  lead: 'Web uygulamaları, yapay zekâ ve gömülü sistemler üzerine projeler geliştiriyorum.',
+  about: 'Fırat Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim.',
+  github: 'GitHub profilim',
+};
+
+const en: typeof tr = {
+  title: 'Software Engineering Student',
+  description:
+    'Projects and progress of a Software Engineering student at Fırat University.',
+  skip: 'Skip to content',
+  switchTo: 'Türkçe',
+  portraitAlt: 'Portrait photo',
+  lead: 'I build projects in web applications, artificial intelligence and embedded systems.',
+  about: 'I am a third-year Software Engineering student at Fırat University.',
+  github: 'My GitHub profile',
+};
+
+export const ui = { tr, en };
+export type Lang = keyof typeof ui;
