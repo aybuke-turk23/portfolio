@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const entries = (await getCollection('certificates'))
+  .filter((entry) => entry.id.startsWith(`${lang}/`))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<section id="sertifikalar" class="page py-24 sm:py-32">
+  <div class="grid gap-8 border-t border-line pt-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-blush">03</p>
+      <h2 class="font-display text-5xl leading-none sm:text-7xl">{t.certificates}</h2>
+    </div>
+    <p class="max-w-xl leading-relaxed text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
+      {t.certificatesIntro}
+    </p>
+  </div>
+
+  {
+    entries.length > 0 ? (
+      <ol class="mt-16 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {entries.map((entry, index) => (
+          <li class="flex min-h-72 flex-col justify-between bg-ink p-6 sm:p-8">
+            <div>
+              <p class="text-xs tracking-[0.18em] text-blush">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h3 class="mt-8 font-display text-3xl leading-tight">{entry.data.title}</h3>
+              <p class="mt-4 text-sm text-muted">{entry.data.issuer}</p>
+            </div>
+            <div class="mt-10 flex items-end justify-between gap-5">
+              <time datetime={entry.data.date.toISOString()} class="text-xs text-muted">
+                {entry.data.date.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                })}
+              </time>
+              {entry.data.credentialUrl && (
+                <a href={entry.data.credentialUrl} class="link text-sm">
+                  {lang === 'tr' ? 'Doğrula' : 'Verify'}
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-16 border-t border-line pt-8 text-sm text-muted">
+        {lang === 'tr'
+          ? 'Sertifika kayıtları yönetim alanından eklenebilir.'
+          : 'Certificate records can be added from the admin area.'}
+      </p>
+    )
+  }
+</section>

@@ -1,0 +1,120 @@
+backend:
+  name: github
+  repo: aybuke-turk23/portfolio
+  branch: main
+
+media_folder: src/assets
+public_folder: /src/assets
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: projects-tr
+    label: Projeler (Türkçe)
+    label_singular: Proje
+    folder: src/content/projects/tr
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Özet, name: summary, widget: text }
+      - { label: Tarih, name: date, widget: datetime, required: false }
+      - { label: Etiketler, name: tags, widget: list, required: false }
+      - { label: Öne çıkan, name: featured, widget: boolean, default: false }
+      - { label: GitHub, name: github, widget: string, required: false }
+      - { label: Canlı demo, name: demo, widget: string, required: false }
+      - { label: Kapak, name: cover, widget: string, required: false }
+      - { label: İçerik, name: body, widget: markdown }
+
+  - name: projects-en
+    label: Projects (English)
+    label_singular: Project
+    folder: src/content/projects/en
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Date, name: date, widget: datetime, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: GitHub, name: github, widget: string, required: false }
+      - { label: Demo, name: demo, widget: string, required: false }
+      - { label: Cover, name: cover, widget: string, required: false }
+      - { label: Content, name: body, widget: markdown }
+
+  - name: timeline-tr
+    label: Zaman çizelgesi (Türkçe)
+    label_singular: Kayıt
+    folder: src/content/timeline/tr
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Kurum, name: organization, widget: string, required: false }
+      - { label: Başlangıç, name: startDate, widget: datetime, required: false }
+      - { label: Bitiş, name: endDate, widget: datetime, required: false }
+      - { label: Devam ediyor, name: current, widget: boolean, default: false }
+      - label: Tür
+        name: type
+        widget: select
+        options:
+          - { label: Eğitim, value: education }
+          - { label: Staj, value: internship }
+          - { label: Rol, value: role }
+          - { label: Diğer, value: other }
+      - { label: İçerik, name: body, widget: markdown }
+
+  - name: timeline-en
+    label: Timeline (English)
+    label_singular: Entry
+    folder: src/content/timeline/en
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Organization, name: organization, widget: string, required: false }
+      - { label: Start date, name: startDate, widget: datetime, required: false }
+      - { label: End date, name: endDate, widget: datetime, required: false }
+      - { label: Current, name: current, widget: boolean, default: false }
+      - label: Type
+        name: type
+        widget: select
+        options:
+          - { label: Education, value: education }
+          - { label: Internship, value: internship }
+          - { label: Role, value: role }
+          - { label: Other, value: other }
+      - { label: Content, name: body, widget: markdown }
+
+  - name: certificates-tr
+    label: Sertifikalar (Türkçe)
+    label_singular: Sertifika
+    folder: src/content/certificates/tr
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Veren kurum, name: issuer, widget: string }
+      - { label: Tarih, name: date, widget: datetime }
+      - { label: Doğrulama bağlantısı, name: credentialUrl, widget: string, required: false }
+      - { label: İçerik, name: body, widget: markdown, required: false }
+
+  - name: certificates-en
+    label: Certificates (English)
+    label_singular: Certificate
+    folder: src/content/certificates/en
+    create: true
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Issuer, name: issuer, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Credential URL, name: credentialUrl, widget: string, required: false }
+      - { label: Content, name: body, widget: markdown, required: false }

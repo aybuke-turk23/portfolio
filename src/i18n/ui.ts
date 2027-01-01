@@ -20,6 +20,8 @@ const tr = {
   timeline: 'Deneyim ve yolculuk',
   timelineIntro: 'Eğitim, staj ve topluluk çalışmalarımın kısa bir özeti.',
   current: 'Devam ediyor',
+  certificates: 'Sertifikalar',
+  certificatesIntro: 'Tamamladığım eğitim ve sertifika kayıtları.',
 };
 
 const en: typeof tr = {
@@ -43,6 +45,8 @@ const en: typeof tr = {
   timeline: 'Experience and journey',
   timelineIntro: 'A brief overview of my education, internship and community work.',
   current: 'Current',
+  certificates: 'Certificates',
+  certificatesIntro: 'My completed education and certificate records.',
 };
 
 export const ui = { tr, en };
