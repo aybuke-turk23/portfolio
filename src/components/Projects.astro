@@ -16,6 +16,9 @@ const entries = (await getCollection('projects'))
     const bDate = b.data.date?.getTime() ?? 0;
     return bDate - aDate;
   });
+const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, b) =>
+  a.localeCompare(b, lang === 'tr' ? 'tr' : 'en'),
+);
 ---
 
 <section id="projeler" class="page py-24 sm:py-32">
@@ -29,13 +32,39 @@ const entries = (await getCollection('projects'))
     </p>
   </div>
 
-  <div class="mt-16 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-12">
+  <div class="mt-12 flex flex-wrap items-center gap-2" aria-label={t.filterProjects}>
+    <button
+      type="button"
+      class="project-filter border border-blush bg-blush px-4 py-2 text-xs uppercase tracking-[0.14em] text-ink"
+      data-filter="all"
+      aria-pressed="true"
+    >
+      {t.allProjects}
+    </button>
+    {
+      tags.map((tag) => (
+        <button
+          type="button"
+          class="project-filter border border-line px-4 py-2 text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:border-blush hover:text-blush"
+          data-filter={tag}
+          aria-pressed="false"
+        >
+          {tag}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="project-grid mt-10 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-12">
     {
       entries.map((entry, index) => {
         const slug = entry.id.split('/').at(-1);
         const span = index === 0 ? 'lg:col-span-7 lg:row-span-2' : index === 1 ? 'lg:col-span-5' : 'lg:col-span-5';
         return (
-          <article class={`group flex min-h-80 flex-col justify-between bg-ink p-6 sm:p-8 ${span}`}>
+          <article
+            class={`project-card group flex min-h-80 flex-col justify-between bg-ink p-6 sm:p-8 ${span}`}
+            data-tags={entry.data.tags.join('|')}
+          >
             <div>
               <p class="text-xs tracking-[0.18em] text-blush">
                 {String(index + 1).padStart(2, '0')}
@@ -61,3 +90,29 @@ const entries = (await getCollection('projects'))
     }
   </div>
 </section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.project-filter');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter ?? 'all';
+
+      filterButtons.forEach((item) => {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        item.classList.toggle('bg-blush', active);
+        item.classList.toggle('text-ink', active);
+        item.classList.toggle('border-blush', active);
+        item.classList.toggle('text-muted', !active);
+        item.classList.toggle('border-line', !active);
+      });
+
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags ?? '').split('|');
+        card.hidden = selected !== 'all' && !tags.includes(selected);
+      });
+    });
+  });
+</script>

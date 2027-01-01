@@ -39,4 +39,7 @@
   .page-section-rule {
     @apply border-t border-line pt-8;
   }
+  [hidden] {
+    display: none !important;
+  }
 }

@@ -22,6 +22,8 @@ const tr = {
   current: 'Devam ediyor',
   certificates: 'Sertifikalar',
   certificatesIntro: 'Tamamladığım eğitim ve sertifika kayıtları.',
+  allProjects: 'Tümü',
+  filterProjects: 'Projeleri filtrele',
 };
 
 const en: typeof tr = {
@@ -47,6 +49,8 @@ const en: typeof tr = {
   current: 'Current',
   certificates: 'Certificates',
   certificatesIntro: 'My completed education and certificate records.',
+  allProjects: 'All',
+  filterProjects: 'Filter projects',
 };
 
 export const ui = { tr, en };
